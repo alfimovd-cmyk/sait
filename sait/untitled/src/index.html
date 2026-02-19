@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Всі Вакансії | Career Automator</title>
+    <script src="https://cdn.botpress.cloud/desk/webchat/v3.4/inject.js" defer></script>
+    <script src="https://files.bpcontent.cloud/2026/02/18/09/20260218090852-68QE78DI.js" defer></script>
+</head>
+<body style="margin:0; font-family:'Inter', sans-serif; background:#0b0f1a; color:#f1f5f9; background-image:radial-gradient(circle at 50% 0%, #1e293b 0%, #0b0f1a 100%); min-height:100vh;">
+
+<div style="max-width:1200px; margin:0 auto; padding:40px 20px;">
+    
+    <header style="display:flex; justify-content:space-between; align-items:center; padding:20px; background:rgba(30,41,59,0.7); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.1); border-radius:20px; margin-bottom:40px;">
+        <a href="index.html" style="font-size:1.5rem; font-weight:800; color:#fff; text-decoration:none;">CAREER<span><span style="color:#3b82f6;">GEN</span></span></a>
+        <a href="file:///C:/Users/denis/Downloads/sait/untitled-2/dist/index.html" style="color:#94a3b8; text-decoration:none; font-size:0.9rem; padding:8px 16px; border:1px solid rgba(255,255,255,0.1); border-radius:10px;">← На головну</a>
+    </header>
+
+    <div style="display:flex; gap:10px; overflow-x:auto; padding-bottom:20px; margin-bottom:30px; justify-content:center; scrollbar-width: none;">
+        <button onclick="filter('all')" style="background:#3b82f6; color:white; border:none; padding:10px 20px; border-radius:12px; cursor:pointer; font-weight:600;">Всі</button>
+        <button onclick="filter('tech')" style="background:rgba(30,41,59,0.7); color:#94a3b8; border:1px solid rgba(255,255,255,0.1); padding:10px 20px; border-radius:12px; cursor:pointer;">IT</button>
+        <button onclick="filter('medical')" style="background:rgba(30,41,59,0.7); color:#94a3b8; border:1px solid rgba(255,255,255,0.1); padding:10px 20px; border-radius:12px; cursor:pointer;">Медицина</button>
+        <button onclick="filter('service')" style="background:rgba(30,41,59,0.7); color:#94a3b8; border:1px solid rgba(255,255,255,0.1); padding:10px 20px; border-radius:12px; cursor:pointer;">Сервіс</button>
+        <button onclick="filter('creative')" style="background:rgba(30,41,59,0.7); color:#94a3b8; border:1px solid rgba(255,255,255,0.1); padding:10px 20px; border-radius:12px; cursor:pointer;">Креатив</button>
+        <button onclick="filter('other')" style="background:rgba(30,41,59,0.7); color:#94a3b8; border:1px solid rgba(255,255,255,0.1); padding:10px 20px; border-radius:12px; cursor:pointer;">Інші</button>
+    </div>
+
+    <div id="jobGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:25px;">
+        
+        <div class="job-card" data-cat="tech" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Software</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Python Developer</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Розробка серверної логіки та робота з базами даних. Досвід з Django/FastAPI.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">$3000</span>
+                <a href="https://dou.ua" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="medical" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Clinic</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Кардіолог</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Приватна клініка в центрі міста. Сучасне діагностичне обладнання.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">45 000 грн</span>
+                <a href="https://work.ua" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="service" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Logistics</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Логіст (ЗЕД)</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Організація міжнародних перевезень та робота з митною документацією.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">30 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="tech" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">AI</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">AI Engineer</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Впровадження LLM моделей у бізнес-процеси компанії.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">$4500</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="creative" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Media</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Відеограф</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Зйомка та монтаж Reels/TikTok для брендів одягу.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">25 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="service" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Gastronomy</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Су-шеф</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Робота в ресторані італійської кухні. Графік 3/3.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">28 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="other" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Law</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Юристконсульт</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Юридичний супровід договорів оренди та купівлі-продажу.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">35 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="medical" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Pharma</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Провізор</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Робота в нічні зміни у цілодобовій аптеці.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">22 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="tech" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">DevOps</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">SRE Engineer</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Підтримка високонавантажених систем та Kubernetes кластерів.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">$5000</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="creative" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:10px;">UI/UX</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.4rem;">Product Designer</h3>
+            <p style="color:#94a3b8; font-size:0.95rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Проєктування інтерфейсів мобільних додатків у Figma.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.1); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">$2200</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.9rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="service" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:10px;">Beauty</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.4rem;">Топ-Барбер</h3>
+            <p style="color:#94a3b8; font-size:0.95rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Чоловічі стрижки та гоління в центрі міста. Велика клієнтська база.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.1); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">35 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.9rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="other" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Agro</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Агроном-технолог</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Впровадження нових технологій посіву та догляду за культурами.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">40 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="other" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Finance</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Фінансовий директор</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Управління фінансовими потоками та стратегічне планування.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">80 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="tech" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Mobile</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Flutter Developer</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Створення кросплатформних додатків для iOS та Android.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">$3500</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="service" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Hospitality</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Адміністратор готелю</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Прийом гостей, бронювання номерів та вирішення поточних питань.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">18 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="creative" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Design</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Ілюстратор</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Створення цифрових ілюстрацій для дитячих книг та ігор.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">20 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="medical" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Dental</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Ортодонт</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Виправлення прикусу. Робота з брекет-системами та елайнерами.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">60 000 грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="tech" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Testing</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">QA Automation</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Написання автотестів на Selenium/Java для веб-додатків.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">$2500</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="other" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Real Estate</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Ріелтор</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Продаж нерухомості преміум-класу. Робота з базою об'єктів.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">50 000+ грн</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+        <div class="job-card" data-cat="creative" style="background:rgba(30,41,59,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:25px; display:flex; flex-direction:column; min-height:360px;">
+            <span style="color:#3b82f6; font-size:0.7rem; font-weight:800; text-transform:uppercase; margin-bottom:10px;">Writing</span>
+            <h3 style="margin:0 0 15px 0; font-size:1.3rem;">Копірайтер (ENG)</h3>
+            <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:20px; flex-grow:1;">Написання статей та технічної документації англійською мовою.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:20px;">
+                <span style="font-weight:800; color:#10b981;">$1200</span>
+                <a href="#" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:0.85rem;">Відгукнутись</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function filter(cat) {
+        const cards = document.querySelectorAll('.job-card');
+        const buttons = document.querySelectorAll('button');
+        
+        // Оновлення стану кнопок (візуально)
+        buttons.forEach(btn => {
+            if(btn.innerText.toLowerCase().includes(cat) || (cat === 'all' && btn.innerText === 'Всі')) {
+                btn.style.background = '#3b82f6';
+                btn.style.color = 'white';
+            } else {
+                btn.style.background = 'rgba(30,41,59,0.7)';
+                btn.style.color = '#94a3b8';
+            }
+        });
+
+        cards.forEach(card => {
+            if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+                card.style.display = 'flex';
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.4s';
+                    card.style.opacity = '1';
+                }, 10);
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Portal | Future Career</title>
+  
+  <script src="https://cdn.botpress.cloud/desk/webchat/v3.4/inject.js" defer></script>
+  <script src="https://files.bpcontent.cloud/2026/02/18/09/20260218090852-68QE78DI.js" defer></script>
+  
+  <style>
+    /* Головні налаштування кольорів */
+    :root {
+      --bg: #0b0f1a;
+      --glass: rgba(30, 41, 59, 0.7);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.5);
+      --text: #f1f5f9;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #0b0f1a 100%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    #app { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+    /* Навігація */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 50px;
+    }
+
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -1px; color: #fff; text-decoration: none; }
+    .logo span { color: var(--accent); }
+
+    /* Фільтри як перемикачі */
+    .filter-wrapper {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+      scrollbar-width: none;
+    }
+    
+    .filter-chip {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: #94a3b8;
+      padding: 10px 20px;
+      border-radius: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    /* СІТКА ВАКАНСІЙ */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    /* КАРТКА - ФІКС КНОПОК */
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column; /* Вертикальний стек */
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-8px);
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    .card-category {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .card h3 { margin: 0 0 10px 0; font-size: 1.4rem; line-height: 1.2; }
+
+    /* Опис розтягується, штовхаючи все вниз */
+    .card p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1; /* Кнопки тепер завжди на одному рівні */
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price { font-weight: 800; color: #10b981; font-size: 1.1rem; }
+
+    /* Кнопка-посилання */
+    .btn {
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 20px var(--accent-glow);
+      filter: brightness(1.1);
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <a href="index.html" class="logo">NEXT<span>GEN</span> JOBS</a>
+    <a href="index.html" style="color: #94a3b8; text-decoration: none; font-size: 0.9rem;">← Повернутись</a>
+  </header>
+
+  <div class="filter-wrapper">
+    <div class="filter-chip active" onclick="filter('all', this)">Всі напрямки</div>
+    <div class="filter-chip" onclick="filter('tech', this)">Розробка</div>
+    <div class="filter-chip" onclick="filter('design', this)">Дизайн</div>
+    <div class="filter-chip" onclick="filter('service', this)">Сервіс</div>
+    <div class="filter-chip" onclick="filter('medical', this)">Медицина</div>
+  </div>
+
+  <div class="grid" id="jobGrid">
+    
+    <div class="card" data-cat="tech">
+      <div class="card-category">Innovation</div>
+      <h3>Prompt Engineer (AI)</h3>
+      <p>Створення складних архітектур запитів для нейромереж. Робота з ChatGPT, Claude та Midjourney.</p>
+      <div class="card-footer">
+        <span class="price">$1500+</span>
+        <a href="https://t.me/your_account" target="_blank" class="btn">Відгукнутись</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="design">
+      <div class="card-category">Visuals</div>
+      <h3>3D Motion Designer</h3>
+      <p>Створення рекламних роликів для крипто-проєктів. Знання Blender або Cinema 4D.</p>
+      <div class="card-footer">
+        <span class="price">$2200+</span>
+        <a href="https://behance.net" target="_blank" class="btn">Портфоліо</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="tech">
+      <div class="card-category">Web</div>
+      <h3>Frontend (Vue.js)</h3>
+      <p>Розробка дашбордів для аналітики. Потрібен досвід з графіками та API.</p>
+      <div class="card-footer">
+        <span class="price">$3000</span>
+        <a href="https://dou.ua" target="_blank" class="btn">Деталі</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="medical">
+        <div class="card-category">Health</div>
+        <h3>Телемедичний консультант</h3>
+        <p>Надання віддалених консультацій пацієнтам через нашу платформу. Гнучкий графік.</p>
+        <div class="card-footer">
+          <span class="price">$1800</span>
+          <a href="#" class="btn">Податись</a>
+        </div>
+      </div>
+
+  </div>
+</div>
+
+<script>
+  function filter(cat, el) {
+    // Стилі кнопок
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+
+    // Логіка фільтрації
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
